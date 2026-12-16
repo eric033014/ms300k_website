@@ -80,9 +80,9 @@ const AIService = () => {
     <div className="section" style={{ display: 'flex', alignItems: 'center' }}>
       <div className="service-container" style={{ width: '100%' }}>
         <div style={{ textAlign: 'center', marginBottom: '28px', padding: '0 20px' }}>
-          <h2 style={{ fontWeight: 'bold' }}>企業 AI 導入</h2>
+          <h2 style={{ fontWeight: 'bold' }}>AI 企業落地</h2>
           <p style={{ fontSize: '20px' }}>
-            像請了一批不用睡覺的 AI 員工 — AI 跑重複工作，人只做把關
+            不是 demo、不是上課 — 把 AI 真正接進你的營運流程，天天穩定運轉。像請了一批不用睡覺的 AI 員工
           </p>
         </div>
         <StatsStrip />

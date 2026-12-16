@@ -94,7 +94,7 @@ function Navigation({ scrollToSection, homeRef, aiRef, casesRef, serviceRef, faq
             outline: 'none',
           }}
         >
-          AI 導入
+          AI 落地
         </button>
         <button
           onClick={() => scrollToSection(casesRef)}
