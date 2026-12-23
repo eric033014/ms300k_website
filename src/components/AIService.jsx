@@ -26,6 +26,7 @@ const valueItems = [
 ];
 
 import { useEffect, useState } from 'react';
+import SavingsCalculator from './SavingsCalculator';
 
 // 自家系統即時數據（抄 GCT 的「拿自己當展示間」做法；API 掛掉就顯示後備靜態值）
 const FALLBACK_STATS = { auto_posts: 377, auto_replies: 753, days_running: 86 };
@@ -86,6 +87,7 @@ const AIService = () => {
           </p>
         </div>
         <StatsStrip />
+        <SavingsCalculator />
         <div className="row g-4">
           {valueItems.map((item) => (
             <div className="col-12 col-md-4" key={item.title}>
