@@ -40,3 +40,13 @@
 .read-the-docs {
   color: #888;
 }
+
+/* Keep section titles clear of the fixed nav. --nav-height is set in Navigation.jsx. */
+#home,
+#ai,
+#cases,
+#service,
+#faq,
+#history {
+  scroll-margin-top: var(--nav-height, 64px);
+}

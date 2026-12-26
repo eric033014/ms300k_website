@@ -1,5 +1,5 @@
 /* global __BUILD_YEAR__ */
-import { useRef, useEffect, useSyncExternalStore } from 'react';
+import { useRef, useSyncExternalStore } from 'react';
 import Home from './components/Home';
 import History from './components/History';
 import Service from './components/Service';
@@ -49,47 +49,6 @@ function App() {
   const serviceRef = useRef(null);
   const faqRef = useRef(null);
   const historyRef = useRef(null);
-  useEffect(() => {
-    const sections = [
-      { ref: homeRef, id: 'home' },
-      { ref: aiRef, id: 'ai' },
-      { ref: casesRef, id: 'cases' },
-      { ref: serviceRef, id: 'service' },
-      { ref: faqRef, id: 'faq' },
-      { ref: historyRef, id: 'history' },
-    ];
-
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.3,
-    };
-
-    const handleIntersect = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.scrollIntoView({ behavior: 'smooth' });
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(handleIntersect, observerOptions);
-
-    sections.forEach((section) => {
-      if (section.ref.current) {
-        section.ref.current.id = section.id;
-        observer.observe(section.ref.current);
-      }
-    });
-
-    return () => {
-      sections.forEach((section) => {
-        if (section.ref.current) {
-          observer.unobserve(section.ref.current);
-        }
-      });
-    };
-  }, []);
 
   const scrollToSection = (ref) => {
     ref.current.scrollIntoView({ behavior: 'smooth' });
@@ -107,27 +66,27 @@ function App() {
         historyRef={historyRef}
       />
 
-      <div ref={homeRef} style={{ minHeight: '100vh' }}>
+      <div id="home" ref={homeRef} style={{ minHeight: '100vh' }}>
         <Home />
       </div>
 
-      <div ref={aiRef} style={{ minHeight: '100vh' }}>
+      <div id="ai" ref={aiRef} style={{ minHeight: '100vh' }}>
         <AIService />
       </div>
 
-      <div ref={casesRef} style={{ minHeight: '100vh' }}>
+      <div id="cases" ref={casesRef} style={{ minHeight: '100vh' }}>
         <Cases />
       </div>
 
-      <div ref={serviceRef} style={{ minHeight: '100vh' }}>
+      <div id="service" ref={serviceRef} style={{ minHeight: '100vh' }}>
         <Service />
       </div>
 
-      <div ref={faqRef} style={{ minHeight: '100vh' }}>
+      <div id="faq" ref={faqRef} style={{ minHeight: '100vh' }}>
         <Faq />
       </div>
 
-      <div ref={historyRef} style={{ minHeight: '100vh' }}>
+      <div id="history" ref={historyRef} style={{ minHeight: '100vh' }}>
         <History />
       </div>
 

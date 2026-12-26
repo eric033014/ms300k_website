@@ -1,45 +1,22 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import logo from '../assets/images/k-logo.svg';
 import textLogo from '../assets/images/landing-logo.svg';
 function Navigation({ scrollToSection, homeRef, aiRef, casesRef, serviceRef, faqRef, historyRef }) {
+  const navRef = useRef(null);
+
+  // The buttons wrap on narrow screens, so sections read the real height for their scroll-margin-top.
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY;
-
-      // Find which section should be active based on scroll position
-      const sections = document.querySelectorAll('section'); // or whatever your content sections are
-
-      sections.forEach((section) => {
-        const sectionTop = section.offsetTop - 100; // Offset for better UX
-        const sectionBottom = sectionTop + section.offsetHeight;
-
-        if (scrollPosition >= sectionTop && scrollPosition < sectionBottom) {
-          // Get the ID of the current section
-          const id = section.getAttribute('id');
-
-          // Update navigation or highlight corresponding element
-          const correspondingNavItem = document.querySelector(`nav a[href="#${id}"]`);
-          if (correspondingNavItem) {
-            // Remove active class from all nav items
-            document.querySelectorAll('nav a').forEach((item) => item.classList.remove('active'));
-            // Add active class to current nav item
-            correspondingNavItem.classList.add('active');
-          }
-        }
-      });
-    };
-
-    // 添加滾動事件監聽器
-    window.addEventListener('scroll', handleScroll);
-
-    // 清理函數
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    const nav = navRef.current;
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--nav-height', `${Math.ceil(nav.getBoundingClientRect().height)}px`);
+    });
+    observer.observe(nav, { box: 'border-box' });
+    return () => observer.disconnect();
   }, []);
 
   return (
     <nav
+      ref={navRef}
       style={{
         position: 'fixed',
         top: 0,
