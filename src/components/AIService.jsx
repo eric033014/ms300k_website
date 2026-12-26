@@ -7,7 +7,7 @@ import plugIcon from '../assets/images/icon-ai-plug.svg';
 const valueItems = [
   {
     title: 'AI 代理自動化平台',
-    desc: '人在迴圈的閉環自動化：AI 執行重複工程、自動重試收斂，人員只做最終把關。實證可省下 3-4 成工程工時，而且越用越準。',
+    desc: '人在迴圈的閉環自動化：AI 執行重複工程、自動重試收斂，人員只做最終把關。單一案例預估可省下 3-4 成工程工時。',
     icon: robotIcon,
     alt: 'AI 代理自動化平台',
   },
@@ -29,7 +29,7 @@ import { useEffect, useState } from 'react';
 import SavingsCalculator from './SavingsCalculator';
 
 // 自家系統即時數據（抄 GCT 的「拿自己當展示間」做法；API 掛掉就顯示後備靜態值）
-const FALLBACK_STATS = { auto_posts: 377, auto_replies: 753, days_running: 86 };
+const FALLBACK_STATS = { auto_posts: 487, auto_replies: 794, days_running: 122 };
 
 const StatsStrip = () => {
   const [stats, setStats] = useState(FALLBACK_STATS);
@@ -81,7 +81,7 @@ const AIService = () => {
     <div className="section" style={{ display: 'flex', alignItems: 'center' }}>
       <div className="service-container" style={{ width: '100%' }}>
         <div style={{ textAlign: 'center', marginBottom: '28px', padding: '0 20px' }}>
-          <h2 style={{ fontWeight: 'bold' }}>AI 企業落地</h2>
+          <h1 className="h2" style={{ fontWeight: 'bold' }}>AI 企業落地</h1>
           <p style={{ fontSize: '20px' }}>
             不是 demo、不是上課 — 把 AI 真正接進你的營運流程，天天穩定運轉。像請了一批不用睡覺的 AI 員工
           </p>
