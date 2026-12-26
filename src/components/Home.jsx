@@ -3,22 +3,8 @@ import logoDecoration from '../assets/images/deco-logo-group.svg';
 import featureInterfaceDesignText from '../assets/images/feature-interface-design-text.svg';
 import featureSoftwareDevelopmentText from '../assets/images/feature-software-development-text.svg';
 import '../assets/css/global.css';
-import { useEffect, useState } from 'react';
 
 const Home = () => {
-  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
-
-  useEffect(() => {
-    const handleResize = () => {
-      setWindowWidth(window.innerWidth);
-    };
-
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
-
   return (
     <div
       className="section"
@@ -30,6 +16,7 @@ const Home = () => {
         padding: '20px',
       }}
     >
+      <h1 className="visually-hidden">Ms.300K 工作室 | AI 企業落地・自動化・系統客製化</h1>
       <div style={{ position: 'relative', width: 'fit-content' }}>
         <img style={{ width: '30vw' }} src={logo} alt="logo" />
         <img
@@ -46,24 +33,14 @@ const Home = () => {
         <img
           src={featureInterfaceDesignText}
           alt="interface design"
-          style={{
-            width: '20vw',
-            position: 'absolute',
-            top: windowWidth < 768 ? '-30%' : '-20%',
-            right: windowWidth < 768 ? '-40%' : '-40%',
-            display: windowWidth < 480 ? 'none' : 'block',
-          }}
+          className="home-feature home-feature-design"
+          style={{ width: '20vw', position: 'absolute' }}
         />
         <img
           src={featureSoftwareDevelopmentText}
           alt="software development"
-          style={{
-            width: '20vw',
-            position: 'absolute',
-            bottom: windowWidth < 768 ? '-20%' : '-15%',
-            left: windowWidth < 768 ? '-50%' : '-30%',
-            display: windowWidth < 480 ? 'none' : 'block',
-          }}
+          className="home-feature home-feature-dev"
+          style={{ width: '20vw', position: 'absolute' }}
         />
       </div>
     </div>

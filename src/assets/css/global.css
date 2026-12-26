@@ -126,3 +126,31 @@
     width: 50px;
   }
 }
+
+.home-feature {
+  display: block;
+}
+.home-feature-design {
+  top: -20%;
+  right: -40%;
+}
+.home-feature-dev {
+  bottom: -15%;
+  left: -30%;
+}
+
+@media (max-width: 767.98px) {
+  .home-feature-design {
+    top: -30%;
+  }
+  .home-feature-dev {
+    bottom: -20%;
+    left: -50%;
+  }
+}
+
+@media (max-width: 479.98px) {
+  .home-feature {
+    display: none;
+  }
+}

@@ -1,4 +1,5 @@
-import { useRef, useEffect } from 'react';
+/* global __BUILD_YEAR__ */
+import { useRef, useEffect, useSyncExternalStore } from 'react';
 import Home from './components/Home';
 import History from './components/History';
 import Service from './components/Service';
@@ -9,7 +10,16 @@ import Navigation from './components/Navigation';
 import './App.css';
 
 // 添加 Footer 組件
+const subscribeNever = () => () => {};
+
 function Footer() {
+  // Hydrate with the build year, then show the visitor's current year.
+  const year = useSyncExternalStore(
+    subscribeNever,
+    () => new Date().getFullYear(),
+    () => __BUILD_YEAR__,
+  );
+
   return (
     <footer
       style={{
@@ -26,7 +36,7 @@ function Footer() {
         {/* <p>地址：台北市某區某路123號</p> */}
       </div>
       <div style={{ marginTop: '20px' }}>
-        <p>© {new Date().getFullYear()} 柏康工作室 Ms.300K. All Rights Reserved.</p>
+        <p>© {year} 柏康工作室 Ms.300K. All Rights Reserved.</p>
       </div>
     </footer>
   );
